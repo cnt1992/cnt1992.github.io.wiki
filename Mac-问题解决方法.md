@@ -1,3 +1,5 @@
+1. warning: setlocale: LC_CTYPE: cannot change locale (UTF-8): No such file or directory
+
 在使用Mac连接服务器时偶尔出现`warning: setlocale: LC_CTYPE: cannot change locale (UTF-8): No such file or directory`问题，解决方法如下：
 ```bash
 > sudo vi /etc/ssh_config
