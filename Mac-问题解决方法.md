@@ -1,5 +1,4 @@
-**1. warning: setlocale: LC_CTYPE: cannot change locale (UTF-8): No such file or directory**
-
+## warning: setlocale: LC_CTYPE: cannot change locale (UTF-8): No such file or directory
 在使用Mac连接服务器时偶尔出现`warning: setlocale: LC_CTYPE: cannot change locale (UTF-8): No such file or directory`问题，解决方法如下：
 ```bash
 > sudo vi /etc/ssh_config
@@ -9,6 +8,37 @@
 ```
 重启终端即可。
 
-**2.mysql报“ERROR 2002 (HY000): Can't connect to local MySQL server through socket '/tmp/mysql.sock' (2)”**
-
+## mysql报“ERROR 2002 (HY000): Can't connect to local MySQL server through socket '/tmp/mysql.sock' (2)”
 直接通过`mysql.server start`启动`Mysql`服务器即可。
+
+## 全局安装npm包需要sudo的问题
+
+1.第一种解决方案：利用`nvm`安装`node`直接避免这种问题
+```bash
+# 安装NVM
+> curl -o- https://raw.githubusercontent.com/creationix/nvm/v0.30.1/install.sh | bash
+# 用NVM安装最新版本Node（截至当前20151230最新版本为5.1.1）
+> nvm install v5.1.1
+> nvm use v5.1.1
+```
+
+2.第二种解决方案：
+
+创建一个目录用户关于全局安装包
+```bash
+> mkdir "${HOME}/.npm-packages"
+```
+
+将下面代码贴到`.bashrc/.zshrc`:
+```
+`NPM_PACKAGES="${HOME}/.npm-packages"`
+prefix=${HOME}/.npm-packages
+NODE_PATH="$NPM_PACKAGES/lib/node_modules:$NODE_PATH"
+PATH="$NPM_PACKAGES/bin:$PATH"
+```
+
+然后让`.bashrc/.zshrc`生效
+
+```bash
+> source ~/.bashrc
+```
