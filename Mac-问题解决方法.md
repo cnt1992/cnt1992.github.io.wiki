@@ -42,3 +42,22 @@ PATH="$NPM_PACKAGES/bin:$PATH"
 ```bash
 > source ~/.bashrc
 ```
+
+## hombrew libevent not link
+
+在终端输入下面命令解决：
+```bash
+sudo chown -R $USER $(brew --prefix)
+```
+
+## 禁止生成.DS_store文件
+
+在终端输入下面命令之后重启Mac：
+```bash
+defaults write com.apple.desktopservices DSDontWriteNetworkStores -bool TRUE
+```
+
+若想恢复的话输入下面命令之后重启Mac：
+```bash
+defaults delete com.apple.desktopservices DSDontWriteNetworkStores
+```
