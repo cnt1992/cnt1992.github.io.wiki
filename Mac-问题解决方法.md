@@ -8,3 +8,7 @@
 # SendEnv LANG LC_*
 ```
 重启终端即可。
+
+**2.mysql报“ERROR 2002 (HY000): Can't connect to local MySQL server through socket '/tmp/mysql.sock' (2)”**
+
+直接通过`mysql.server start`启动`Mysql`服务器即可。
