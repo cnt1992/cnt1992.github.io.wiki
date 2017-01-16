@@ -13,6 +13,10 @@
 
 ## 全局安装npm包需要sudo的问题
 
+20170116更新：
+
+如果已经装了`nvm`还是报错的，直接终端执行：`sudo chown -R $USER:$GROUP ~/.nvm`
+
 1.第一种解决方案：利用`nvm`安装`node`直接避免这种问题
 ```bash
 # 安装NVM
